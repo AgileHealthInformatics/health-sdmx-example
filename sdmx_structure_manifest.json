@@ -1,0 +1,291 @@
+{
+  "note": "Explanatory structural manifest for the worked example. It describes the intended SDMx artefacts but is not itself an SDMX structure transmission message.",
+  "agency": "AHI",
+  "conceptScheme": {
+    "id": "CS_READM30",
+    "version": "1.0",
+    "concepts": [
+      {
+        "id": "FREQ",
+        "name": "Frequency",
+        "role": "Dimension",
+        "description": "Time interval at which observations occur."
+      },
+      {
+        "id": "REF_AREA",
+        "name": "Reference area",
+        "role": "Dimension",
+        "description": "Organisation/geographic area to which the observation refers."
+      },
+      {
+        "id": "SEX",
+        "name": "Sex",
+        "role": "Dimension",
+        "description": "Sex subgroup used for statistical breakdown."
+      },
+      {
+        "id": "AGE",
+        "name": "Age group",
+        "role": "Dimension",
+        "description": "Age grouping used for statistical breakdown."
+      },
+      {
+        "id": "INDICATOR",
+        "name": "Indicator",
+        "role": "Dimension",
+        "description": "Statistical indicator being reported."
+      },
+      {
+        "id": "STATISTIC",
+        "name": "Statistic",
+        "role": "Dimension",
+        "description": "Role of the observation within the indicator: numerator, denominator or rate."
+      },
+      {
+        "id": "TIME_PERIOD",
+        "name": "Time period",
+        "role": "Dimension",
+        "description": "Quarter to which discharge belongs."
+      },
+      {
+        "id": "OBS_VALUE",
+        "name": "Observation value",
+        "role": "Measure",
+        "description": "Numeric statistical observation."
+      },
+      {
+        "id": "UNIT_MEASURE",
+        "name": "Unit of measure",
+        "role": "Attribute",
+        "description": "Unit associated with the observation."
+      },
+      {
+        "id": "DECIMALS",
+        "name": "Decimals",
+        "role": "Attribute",
+        "description": "Number of decimal places expected for presentation."
+      },
+      {
+        "id": "OBS_STATUS",
+        "name": "Observation status",
+        "role": "Attribute",
+        "description": "Status/quality flag for the observation."
+      }
+    ]
+  },
+  "codelists": {
+    "CL_FREQ": {
+      "id": "CL_FREQ",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "Q",
+          "name": "Quarterly"
+        }
+      ]
+    },
+    "CL_REF_AREA": {
+      "id": "CL_REF_AREA",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "NAT",
+          "name": "All three synthetic providers"
+        },
+        {
+          "id": "NTH",
+          "name": "Northshire University Hospitals"
+        },
+        {
+          "id": "CST",
+          "name": "Centralshire University Hospitals"
+        },
+        {
+          "id": "STH",
+          "name": "Southshire University Hospitals"
+        }
+      ]
+    },
+    "CL_SEX": {
+      "id": "CL_SEX",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "T",
+          "name": "Total"
+        },
+        {
+          "id": "M",
+          "name": "Male"
+        },
+        {
+          "id": "F",
+          "name": "Female"
+        }
+      ]
+    },
+    "CL_AGE": {
+      "id": "CL_AGE",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "TOTAL",
+          "name": "All ages"
+        },
+        {
+          "id": "0_17",
+          "name": "0 to 17"
+        },
+        {
+          "id": "18_64",
+          "name": "18 to 64"
+        },
+        {
+          "id": "65_PLUS",
+          "name": "65 and over"
+        }
+      ]
+    },
+    "CL_INDICATOR": {
+      "id": "CL_INDICATOR",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "READM30",
+          "name": "Synthetic 30-day unplanned readmission rate"
+        }
+      ]
+    },
+    "CL_STATISTIC": {
+      "id": "CL_STATISTIC",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "NUM",
+          "name": "Numerator"
+        },
+        {
+          "id": "DEN",
+          "name": "Denominator"
+        },
+        {
+          "id": "RATE",
+          "name": "Rate"
+        }
+      ]
+    },
+    "CL_UNIT": {
+      "id": "CL_UNIT",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "COUNT",
+          "name": "Count"
+        },
+        {
+          "id": "PC",
+          "name": "Percent"
+        }
+      ]
+    },
+    "CL_OBS_STATUS": {
+      "id": "CL_OBS_STATUS",
+      "version": "1.0",
+      "codes": [
+        {
+          "id": "A",
+          "name": "Normal value"
+        }
+      ]
+    }
+  },
+  "dataStructure": {
+    "id": "DSD_READM30",
+    "version": "1.0",
+    "components": [
+      {
+        "id": "FREQ",
+        "role": "Dimension",
+        "keyPosition": 0,
+        "representation": "CL_FREQ",
+        "description": "Quarterly frequency"
+      },
+      {
+        "id": "REF_AREA",
+        "role": "Dimension",
+        "keyPosition": 1,
+        "representation": "CL_REF_AREA",
+        "description": "Reporting organisation / aggregate"
+      },
+      {
+        "id": "SEX",
+        "role": "Dimension",
+        "keyPosition": 2,
+        "representation": "CL_SEX",
+        "description": "Sex breakdown"
+      },
+      {
+        "id": "AGE",
+        "role": "Dimension",
+        "keyPosition": 3,
+        "representation": "CL_AGE",
+        "description": "Age breakdown"
+      },
+      {
+        "id": "INDICATOR",
+        "role": "Dimension",
+        "keyPosition": 4,
+        "representation": "CL_INDICATOR",
+        "description": "Indicator identifier"
+      },
+      {
+        "id": "STATISTIC",
+        "role": "Dimension",
+        "keyPosition": 5,
+        "representation": "CL_STATISTIC",
+        "description": "Numerator, denominator or rate"
+      },
+      {
+        "id": "TIME_PERIOD",
+        "role": "Dimension",
+        "keyPosition": 6,
+        "representation": "ObservationalTimePeriod",
+        "description": "Quarter"
+      },
+      {
+        "id": "OBS_VALUE",
+        "role": "Measure",
+        "keyPosition": "",
+        "representation": "Number",
+        "description": "Observation value"
+      },
+      {
+        "id": "UNIT_MEASURE",
+        "role": "Attribute",
+        "keyPosition": "",
+        "representation": "CL_UNIT",
+        "description": "Unit depends on STATISTIC"
+      },
+      {
+        "id": "DECIMALS",
+        "role": "Attribute",
+        "keyPosition": "",
+        "representation": "Integer",
+        "description": "Display precision"
+      },
+      {
+        "id": "OBS_STATUS",
+        "role": "Attribute",
+        "keyPosition": "",
+        "representation": "CL_OBS_STATUS",
+        "description": "Observation status"
+      }
+    ]
+  },
+  "dataflow": {
+    "id": "DF_READM30",
+    "version": "1.0",
+    "name": "Synthetic 30-day unplanned readmission indicator",
+    "structure": "AHI:DSD_READM30(1.0)"
+  }
+}

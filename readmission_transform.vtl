@@ -1,0 +1,49 @@
+// Illustrative VTL 2.1-style transformation specification
+// Synthetic 30-day unplanned readmission indicator
+// NOT an official NHS indicator and not engine-validated.
+//
+// Expected source dataset identifiers:
+// DISCHARGE_ID, PROVIDER_CODE, DISCHARGE_DATE, AGE_AT_DISCHARGE,
+// SEX_CODE, DISCHARGE_DISPOSITION, READMISSION_TYPE, DAYS_TO_READMIT
+//
+// The purpose is to demonstrate how proprietary SQL/Excel rules can be
+// converted into explicit, shareable statistical transformations.
+
+eligible :=
+    source
+    [filter DISCHARGE_DISPOSITION <> "DIED" and DISCHARGE_DISPOSITION <> "TRANSFER"];
+
+classified :=
+    eligible
+    [calc
+        REF_AREA := PROVIDER_CODE,
+        SEX := SEX_CODE,
+        READMIT30 := if READMISSION_TYPE = "EMERGENCY"
+                     and DAYS_TO_READMIT >= 1
+                     and DAYS_TO_READMIT <= 30
+                     then 1 else 0
+    ];
+
+// AGE and TIME_PERIOD are represented here as conceptual transformations.
+// In a production implementation they should use approved reusable rulesets
+// and the organisation's chosen VTL engine functions for age banding/time.
+
+numerator :=
+    classified
+    [aggr OBS_VALUE := sum(READMIT30)
+     group by REF_AREA, SEX, AGE, TIME_PERIOD];
+
+denominator :=
+    classified
+    [aggr OBS_VALUE := count()
+     group by REF_AREA, SEX, AGE, TIME_PERIOD];
+
+rate :=
+    inner_join(numerator as n, denominator as d
+        using REF_AREA, SEX, AGE, TIME_PERIOD)
+    [calc OBS_VALUE := round(100 * n#OBS_VALUE / d#OBS_VALUE, 1)];
+
+// Final SDMx shaping adds:
+// FREQ="Q", INDICATOR="READM30",
+// STATISTIC={NUM,DEN,RATE}, UNIT_MEASURE={COUNT,PC},
+// DECIMALS={0,1}, OBS_STATUS="A".

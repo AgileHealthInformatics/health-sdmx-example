@@ -1,0 +1,13 @@
+ORG,ORG_NAME,QUARTER,NUMERATOR,DENOMINATOR,RATE_PERCENT
+NTH,Northshire University Hospitals,2025-Q1,10,110,9.1
+NTH,Northshire University Hospitals,2025-Q2,11,106,10.4
+NTH,Northshire University Hospitals,2025-Q3,14,116,12.1
+NTH,Northshire University Hospitals,2025-Q4,10,110,9.1
+CST,Centralshire University Hospitals,2025-Q1,12,103,11.7
+CST,Centralshire University Hospitals,2025-Q2,14,113,12.4
+CST,Centralshire University Hospitals,2025-Q3,15,113,13.3
+CST,Centralshire University Hospitals,2025-Q4,12,112,10.7
+STH,Southshire University Hospitals,2025-Q1,9,110,8.2
+STH,Southshire University Hospitals,2025-Q2,10,111,9.0
+STH,Southshire University Hospitals,2025-Q3,11,111,9.9
+STH,Southshire University Hospitals,2025-Q4,9,118,7.6
